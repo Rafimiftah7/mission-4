@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f6f6f6;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        textarea {
+            width: 100%;
+            height: 70px;
+            padding: 8px;
+            border-radius: 5px;
+        }
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+        .task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #eee;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .task.done {
+            text-decoration: line-through;
+            background: #c5f7c5;
+        }
+        .delete-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 4px;
+        }
+        .done-section, .todo-section {
+            margin-top: 20px;
+        }
+        #deleteAll {
+            background: #ff5050;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>To-Do List App</h2>
+
+    <!-- Profile -->
+    <p><b>Profile:</b> Isee — Mobile Developer</p>
+
+    <!-- Time -->
+    <p><b>Time:</b> <span id="date"></span></p>
+
+    <!-- Text Area -->
+    <textarea id="taskInput" placeholder="Tulis tugasmu di sini..."></textarea>
+
+    <!-- Level Prioritas -->
+    <select id="priority">
+        <option value="Low">Low Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="High">High Priority</option>
+    </select>
+
+    <!-- Submit -->
+    <button id="addBtn">Tambahkan Task</button>
+
+    <!-- To Do List -->
+    <div class="todo-section">
+        <h3>To Do</h3>
+        <div id="todoList"></div>
+    </div>
+
+    <!-- Done List -->
+    <div class="done-section">
+        <h3>Done</h3>
+        <div id="doneList"></div>
+    </div>
+
+    <!-- Delete All -->
+    <button id="deleteAll">Hapus Semua Task</button>
+
+</div>
+
+<script>
+    const dateEl = document.getElementById("date");
+    const taskInput = document.getElementById("taskInput");
+    const priority = document.getElementById("priority");
+    const addBtn = document.getElementById("addBtn");
+    const todoList = document.getElementById("todoList");
+    const doneList = document.getElementById("doneList");
+    const deleteAll = document.getElementById("deleteAll");
+
+    // Tampilkan tanggal
+    dateEl.textContent = new Date().toLocaleDateString("id-ID", {
+        weekday: "long", year: "numeric", month: "long", day: "numeric"
+    });
+
+    // Tambah Task
+    addBtn.onclick = () => {
+        const text = taskInput.value.trim();
+        if (text === "") return alert("Tulis tugas dulu bro.");
+
+        const task = document.createElement("div");
+        task.className = "task";
+
+        const left = document.createElement("div");
+        left.innerHTML = `<input type="checkbox"> 
+                          <span>${text} <b>[${priority.value}]</b></span>`;
+
+        const del = document.createElement("button");
+        del.className = "delete-btn";
+        del.textContent = "Delete";
+
+        // Checkbox selesai
+        left.querySelector("input").onchange = () => {
+            task.classList.add("done");
+            todoList.removeChild(task);
+            doneList.appendChild(task);
+        };
+
+        // Hapus task
+        del.onclick = () => {
+            task.remove();
+        };
+
+        task.appendChild(left);
+        task.appendChild(del);
+
+        todoList.appendChild(task);
+        taskInput.value = "";
+    };
+
+    // Hapus semua task
+    deleteAll.onclick = () => {
+        todoList.innerHTML = "";
+        doneList.innerHTML = "";
+    };
+</script>
+
+</body>
+</html>
